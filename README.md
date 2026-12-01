@@ -5,6 +5,17 @@
 
 MedNarrate is a full-stack web application that simplifies medical report interpretation, making healthcare information more accessible and understandable for everyone. It uses AI to analyze medical reports and provide clear, human-friendly explanations.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    FE["React + TypeScript<br/>Frontend (Vite)"] <-->|REST / JWT| AUTH["Auth Server<br/>(backend/app.js :5001)"]
+    FE <-->|Upload & Analysis| API["Main API Server<br/>(backend/server.js :5000)"]
+    AUTH <--> DB["MongoDB"]
+    API --> OCR["Tesseract.js OCR<br/>& PDF Parser"]
+    OCR --> GEM["Google Gemini AI<br/>(Multi-Language Summary)"]
+```
+
 ## Features 🌟
 
 - **Medical Report Analysis**: Upload and analyze various medical reports (PDF, PNG, JPG, TXT)
